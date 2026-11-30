@@ -34,7 +34,11 @@ jobs:
           cp -r html/. public/
           cp -r css public/
           cp -r images public/
-      
+
+          find public -type f -name "*.html" -exec sed -i \
+            -e 's|../css/|css/|g' \
+            -e 's|../images/|images/|g' {} +
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
