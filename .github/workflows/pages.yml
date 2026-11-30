@@ -28,10 +28,17 @@ jobs:
           ls -la html
           test -f html/index.html
 
+      - name: Prepare website
+        run: |
+          mkdir public
+          cp -r html/. public/
+          cp -r css public/
+          cp -r images public/
+      
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: html
+          path: public
 
   deploy:
     needs: build
