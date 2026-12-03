@@ -241,8 +241,7 @@ body {
     margin-top: 20px;
 }
 
-.news-background,
-.films-background {
+.news-background {
     background-color: #0f0f13;
     width: 100%;
     height: 1050px;
@@ -476,6 +475,14 @@ body {
     color: #7c5dfa;
 }
 
+.films-background {
+    background-color: #0f0f13;
+    width: 100%;
+    height: auto;          
+    min-height: 1050px;    
+    padding-bottom: 90px;  
+    box-sizing: border-box;
+}
 .container-country {
     display: flex;
     flex-direction: column;
@@ -535,6 +542,7 @@ body {
     height: 310px;
     border-radius: 18px;
     overflow: hidden;
+    cursor: pointer;
 }
 
 .avatar1-img,
@@ -588,7 +596,7 @@ body {
 .AVATAR-subtitle {
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 400;
-    font-size: 17.5zpx;
+    font-size: 17px;
     line-height: 1.5;
     color: #d4d4d8;
 }
@@ -614,7 +622,6 @@ body {
     flex-direction: row;
     gap: 40px;
     padding-top: 20px;
-    cursor: pointer;
 }
 
 .films-images {
@@ -622,4 +629,46 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: pointer;
+}
+.progress-bar {
+    position: absolute;
+    background-color: #7c5dfa;
+    color: #ffffff;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+.continueW-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.progress-track {
+    position: relative;
+    width: 82%;
+    height: 3px;
+    background-color: #3a3a42;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    position: static; 
+    height: 100%;
+    max-width: 100%;
+    padding: 0; 
+    background-color: #7c5dfa;
+    border-radius: 3px;
+}
+.family-background{
+    background-color:#18181d ;
+    width: 100%;
+    height: 500px;
 }
