@@ -149,9 +149,9 @@ body {
 .account {
     display: flex;
     align-items: center;
-    flex-shrink: 0;
     margin-left: 20px;
     gap: 5px;
+    cursor: pointer;
 }
 
 .account a {
@@ -167,11 +167,18 @@ body {
     height: 30px;
     border-radius: 50%;
     margin-left: 10px;
+    object-fit: cover;
 }
 
 .scroll-icon {
     width: 15px;
     height: 15px;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.account:hover .scroll-icon {
+    transform: translateY(3px);
 }
 
 .container-ST {
@@ -484,18 +491,19 @@ body {
     box-sizing: border-box;
 }
 
-.container-country {
+.container-collection {
     display: flex;
     flex-direction: column;
     margin-top: 140px;
     width: 100%;
 }
 
-.container-country .upper-panel {
+.container-collection .upper-panel {
     padding: 0 110px 25px 110px;
 }
 
-.avatar-background {
+.avatar-background,
+.bd-background {
     position: relative;
     width: 100%;
     height: 670px;
@@ -507,7 +515,8 @@ body {
     box-sizing: border-box;
 }
 
-.avatarB-img {
+.avatarB-img,
+.bdB-img {
     position: absolute;
     inset: 0;
     z-index: 0;
@@ -529,7 +538,8 @@ body {
             #0f0f13 100%);
 }
 
-.avatar-section {
+.avatar-section,
+.bd-section {
     position: relative;
     z-index: 2;
     display: flex;
@@ -537,7 +547,8 @@ body {
     gap: 35px;
 }
 
-.avatar-card {
+.avatar-card,
+.bd-card {
     position: relative;
     width: 200px;
     height: 310px;
@@ -548,7 +559,10 @@ body {
 
 .avatar1-img,
 .avatar2-img,
-.avatar3-img {
+.avatar3-img,
+.bd1-img,
+.bd2-img,
+.bd3-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -602,7 +616,8 @@ body {
     color: #d4d4d8;
 }
 
-.AVATAR-buttons {
+.AVATAR-buttons,
+.BD-buttons {
     display: flex;
     flex-direction: row;
     gap: 12px;
@@ -673,19 +688,19 @@ body {
 
 .family-background {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     background-color: #18181d;
     width: 100%;
-    min-height: 500px; 
+    min-height: 500px;
     padding-bottom: 60px;
 }
 
 .upper-panel-family {
     display: flex;
     flex-direction: row;
-    gap: 40px; 
-    padding-left: 100px; 
-    padding-top: 50px; 
+    gap: 40px;
+    padding-left: 100px;
+    padding-top: 50px;
     font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
@@ -693,19 +708,19 @@ body {
     color: #ffffff;
     font-size: 17px;
     font-weight: 700;
-    margin: 0; 
-    white-space: nowrap; 
-    cursor:pointer;
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
 .line {
-    display: flex; 
+    display: flex;
     background-color: gray;
     height: 3px;
     width: 100%;
     padding-left: 100px;
-    margin-top: 15px; 
-    box-sizing: border-box; 
+    margin-top: 15px;
+    box-sizing: border-box;
 }
 
 .purple-line {
@@ -717,16 +732,83 @@ body {
 .films-section {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
     gap: 20px;
     padding-top: 20px;
-    padding-left: 100px; 
+    padding-left: 100px;
 }
-   
+
 .f-poster-card {
     position: relative;
     width: 210px;
     height: 290px;
     border-radius: 20px;
     overflow: hidden;
+}
+
+@font-face {
+    font-family: 'Arvo';
+    src: url('../fonts/Arvo-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+.BD-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    font-family: 'Arvo', serif;
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.bd-main {
+    font-size: 70px;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.bd-sub {
+    font-size: 70px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-left: 101px;
+    margin-top: 4px;
+}
+
+.square {
+    display: inline-block;
+    background: linear-gradient(135deg, #297a3e 0%, #0d3b1b 100%);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    padding: 2px 8px;
+    margin-right: 3px;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.container-bdTXT {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 720px;
+    bottom: 100px;
+}
+
+.BD-subtitle {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.8);
+    color: #d4d4d8;
+}
+.footer-social-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
 }
